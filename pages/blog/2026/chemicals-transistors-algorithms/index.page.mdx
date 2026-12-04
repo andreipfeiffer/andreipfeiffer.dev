@@ -7,10 +7,14 @@ import { Quote } from "../../../../components/blog/quote";
 import { Side, SideBySide } from "../../../../components/blog/sidebyside";
 import { Subheading } from "../../../../components/blog/subheading";
 
-import img_digital from "./digital-camera.avif";
+import img_digital from "./digital-camera.jpg";
 import img_film from "./film-camera.jpg";
 import { meta } from "./meta";
+import img_need_2 from "./need-for-skill-full.gif";
+import img_need_1 from "./need-for-skill-half.gif";
+import img_photo_process from "./phographic-process.gif";
 import img_phone from "./phone-camera.avif";
+import img_dev_process from "./software-development-process.gif";
 
 export { meta } from "./meta";
 
@@ -44,34 +48,29 @@ In contrast, my belief is that there's more to programming and software developm
 
 <br />
 
-So, there's a clear dichotomy between what _I hear and see_ and what _I trully believe_ concerning the future of software development. Therefore, in this post, I'll give my personal view through the crystal ball, by building a parallel with photography. The reason for this particular analogy is that I have experienced most of the evolutionary phases of photography. There are essential differences between the two industries of course, but I have seen significant similiarities as well which are worth exploring.
+So, there's a clear dichotomy between what _I hear and see_ happening around, and what _I trully feel_ concerning the future of software development. Therefore, in this post, I'll give my personal view through the crystal ball, by building a parallel with photography. The reason for this particular analogy is that I have experienced most of the evolutionary phases of photography. There are essential differences between the two industries of course, but I have seen significant similiarities as well which are worth exploring.
 
 ## Film cameras
 
-Photography started with the pin hole camera or [camera obscura](https://en.wikipedia.org/wiki/History_of_the_camera). It's the simplest way to take photographs: just place a photosensitive surface in a black box with a tiny hole on the oposite side.
+Photography started with the pin hole camera or [camera obscura](https://en.wikipedia.org/wiki/History_of_the_camera). It's the simplest way to take photographs: just place a photosensitive surface in a black box with a tiny hole on the opposite side.
 
-Later, cameras evolved to black boxes with lenses, shutters, and special magazines to hold the light sensitive surface. At first, [gelatin dry plates](https://en.wikipedia.org/wiki/History_of_the_camera#Dry_plates) were used as a photosensitive surface, but later [photographic film](https://en.wikipedia.org/wiki/History_of_the_camera#Invention_of_photographic_film) was invented. Depending on the film size, cameras could be categorized into 3 major types:
+Later, photo cameras got equipped with optical lenses, mechanical shutters, and inter changeable magazines to hold the light sensitive surface. At first, [gelatin dry plates](https://en.wikipedia.org/wiki/History_of_the_camera#Dry_plates) were used as a photosensitive surface, but later [photographic film](https://en.wikipedia.org/wiki/History_of_the_camera#Invention_of_photographic_film) was invented. Depending on the film size, cameras could be categorized into 3 major types:
 
-- [Large format](https://en.wikipedia.org/wiki/Large_format) film plane cameras were used mostly in studio photography. They were heavy and bulky, requiring a tripod.
+- [Large format](https://en.wikipedia.org/wiki/Large_format) plane film cameras were used mostly in studio photography. They were heavy and bulky, requiring a tripod.
 - [Medium format](https://en.wikipedia.org/wiki/Medium_format) film cameras, using 6cm wide film, were smaller, therefore more portable, and easy to hand hold.
 - Small size [35mm film](https://en.wikipedia.org/wiki/History_of_the_camera#35_mm), the most popular format, was used both in professional and amateur photography.
 
-At that time, photography was all about **chemistry**. When taking a photo, the light would hit the photosensitive film. However, we couldn't see the result right away. The film would undergo chemical revelation and fixing processes which would result in the negative image. To obtain the real image, we would have to repeat a similar process, by projecting the negative film on a photosensitive paper in a [darkroom](https://en.wikipedia.org/wiki/Darkroom), and go through the same revelator/fixator process over again. During printing, you could control the exposure and contrast of the final print, or even [dodge or burn](https://en.wikipedia.org/wiki/Dodging_and_burning) specific parts of the image.
-
-Photographic **post-processing** is tedious. It takes time and requires understanding of the chemistry and optics involved in the process. In addition, while taking the actual photo, other **technical skills** were required to control the camera's exposure time, lens aperture and focus, focal length, depth of field, and film sensitivity. However, even before taking the actual photo, the photographer would need to have some **artistic skills** about light, contrast, luminosity, composition, storytelling, etc.
-
-So, in order to produce a photograph from start to finish, 3 categories of skills were required: **artistic skills** to know what, when and how to shoot before taking the photo, **technical skills** to control the camera while taking the photo, and **post-processing skills** after taking the photo to develop the film and print the actual photograph.
-
-<br />
-
-But even at that time, photography was not limited only to the knowledgeable ones.
-
-- You could delegate the **post-processing** to a photo lab to perform the film processing and photo printing for you, or get an [instant camera](https://en.wikipedia.org/wiki/Instant_camera) like the Polaroid, if the quality was not quintessential.
-- Going further, a lot of the **technical skills** were automated with the introduction of autofocus or autoexposure. Even more, [point-and-shoot cameras](https://en.wikipedia.org/wiki/Point-and-shoot_camera) completely removed the requirement of any technical skills by lowering the entry barrier.
-
-So, casual photographers could use fully automatic compact and easy-to-use cameras, without any skill requirement. Amateurs and enthusiasts would use 35mm cameras, therefore some technical skills were required at this level. But whenever you wanted a high-quality photo, you would have to rely on a professional photographer with a combination of all three sets of skills.
-
-<Figure caption={<p>Ansel Adams in the <a href='https://www.yosemite.com/things-to-do/leisure-activities/ansel-adams-gallery/'>Yosemite</a> National Park</p>}>
+<Figure
+  caption={
+    <p>
+      Ansel Adams in the{" "}
+      <a href="https://www.yosemite.com/things-to-do/leisure-activities/ansel-adams-gallery/">
+        Yosemite
+      </a>{" "}
+      National Park
+    </p>
+  }
+>
   <Image
     src={img_film}
     width="740"
@@ -80,56 +79,110 @@ So, casual photographers could use fully automatic compact and easy-to-use camer
   />
 </Figure>
 
+At that time, photography was all about **chemistry**. When taking a photo, the light would hit the photosensitive film. However, we couldn't see the result right away. The film would undergo chemical revelation and fixing processes which would result in the negative image. To obtain the real image, we would have to repeat a similar process, by projecting the negative film on a photosensitive paper in a [darkroom](https://en.wikipedia.org/wiki/Darkroom), and go through the same revelator/fixator process over again. During printing, you could control the exposure and contrast of the final print, or even [dodge or burn](https://en.wikipedia.org/wiki/Dodging_and_burning) specific parts of the image.
+
+Photographic **post-processing** is tedious. It takes time and requires understanding of the chemistry and optics involved in the process. In addition, while taking the actual photo, other **technical skills** were required to control the camera's exposure time, focus, aperture, focal length, depth of field, and chose a film with the proper sensitivity. However, even before taking the actual photo, the photographer would need to have some **artistic skills** about light, contrast, luminosity, composition, storytelling, etc.
+
+<Figure>
+  <Image
+    src={img_photo_process}
+    width="2162"
+    height="600"
+    unoptimized={true}
+    alt="A graph depicting the photographic process timeline"
+  />
+</Figure>
+
+So, in order to produce a photograph from start to finish, 3 categories of skills were required: **artistic skills** to know what, when and how to shoot before taking the photo, **technical skills** to control the camera while taking the photo, and **post-processing skills** after taking the photo to develop the film and print the actual photograph.
+
+Considering all the effort needed to take photographs, you might think that photography was limited only to the knowledgeable ones. However, that's far from the truth:
+
+- Most **technical skills** were automated with the introduction of autofocus or autoexposure, while [point-and-shoot cameras](https://en.wikipedia.org/wiki/Point-and-shoot_camera) completely removed the requirement of any technical skills by lowering the entry barrier.
+- You could delegate the **post-processing** to a photo lab to perform the film processing and photo printing for you, or even print the photo yourself using an [instant camera](https://en.wikipedia.org/wiki/Instant_camera) like the Polaroid.
+
+<br />
+
+So, casual photographers could use fully automatic compact and easy-to-use cameras, without any skill requirement. Amateurs and enthusiasts would use 35mm cameras, therefore some technical skills were required at this level. But whenever you wanted a high-quality photo, you would have to rely on a professional photographer with a combination of all three sets of skills.
+
 <Subheading>Raw Vanilla Code</Subheading>
 
 During the early days, software development implied a lot of know-how. First and foremost, you had to know a **programming language**, its specific syntax, constructs, and paradigms. Additionally, you needed to know **programming fundamentals**, like conditionals, loops, data types, variables, functions, modules, data structures and algorithms.
 
-To build real professional software, it was required to know **application architecture**, like code structure, modularisation, packaging, building, deploying, monitoring, code design, routing, data flow, state management, user interfaces, persistance, and much much more. Therefore, to build serios sofware, you needed to build the proper **tooling** to support all the domain-specific code.
+To build real professional software, it was required to know **application architecture**, like code structure, modularisation, code design, routing, data flow, state management, persistance, user interfaces, packaging, building, deploying, monitoring, and much much more. Therefore, to build "large" software, you needed to build the proper **tooling** to support all the domain-specific code.
 
 Last, but not least, several **software engineering skills** were needed, like analitycal thinking, problem decomposition, usability, debugging, testing, profiling, security, accessibility, and more. Some of them are required before writting the code, while others are applied during the maintenance phase of the software solution.
 
-<br />
-
-All professionals were highly knowledgeable in multiple aspects of software development. The effort was split between designing and analysing the business requirements, building the abstractions and tooling for code reusability, writting the actual application code manually, and maintaining the software solution.
-
-## Digital cameras
-
-During the 90s, the first digital photo cameras were introduced to the market. The entire chemistry was replaced with digital technology. [Image sensors](https://en.wikipedia.org/wiki/Image_sensor) were used to capture the image and then stored on [memory cards](https://en.wikipedia.org/wiki/Memory_card).
-
-The whole process of developing the film and photos was not required anymore, thus making photography easier to practice. You could easily download the photos from the memory card, or even send them wirelessly to a laptop and see the result right away. This new digital technology applied at all the levels, from professionals to casual travel photographers.
-
-But overall, the number of people, professional or not, that owned a digital camera and practiced photography grew a lot, because the tedious **post-processing** step could be skipped entirely.
-
-<Figure caption={<p>Photo by <a href="https://unsplash.com/@curatedlifestyle">Curated Lifestyle</a> from Unsplash</p>}>
+<Figure>
   <Image
-    src={img_digital}
-    width="3097"
-    height="1803"
-    alt="A table filled with digital cameras, accessories, and a laptop"
+    src={img_dev_process}
+    width="2156"
+    height="654"
+    unoptimized={true}
+    alt="A graph depicting the software development process timeline"
   />
 </Figure>
 
+All professionals were highly knowledgeable in multiple aspects of software development. The effort was split between analysing the business requirements, building the abstractions and tooling for code reusability, writting the actual application code, and maintaining the software solution.
+
+## Digital cameras
+
+During the 90s, the first digital photo cameras were introduced to the market. The entire chemistry was replaced with digital technology, which si based entirely on transistors. [Image sensors](https://en.wikipedia.org/wiki/Image_sensor) were used to capture the image and then stored on [memory cards](https://en.wikipedia.org/wiki/Memory_card).
+
+<Figure
+  caption={
+    <p>
+      Photo by{" "}
+      <a href="https://unsplash.com/@emmaou">Emma Ou</a>{" "}
+      from Unsplash
+    </p>
+  }
+>
+  <Image
+    src={img_digital}
+    width="3130"
+    height="2075"
+    alt="A digital camera with a live view visible on its preview screen"
+  />
+</Figure>
+
+The whole process of developing the film and photos was not required anymore, thus making photography easier to practice. You could easily download the photos from the memory card, or even send them wirelessly to a laptop and see the result right away. This new digital technology applied at all the levels, from professionals to casual travel photographers.
+
+But overall, the number of people, professional or not, that owned a digital camera and practiced photography grew a lot. That was partly because the tedious **post-processing** step could be skipped entirely. As a consequence, you got instant result visible on your screen so you could iterate faster without additional costs.
+
 <Subheading>Libraries, Frameworks, and Platforms</Subheading>
 
-Most software applications, regardless of their business domain, had in common quite a few aspects, such as authentication, routing, state management, and more. To avoid reinventing the wheel for each project, specific logic was extracted in separate **libraries** to enable easy reuse across projects. Code structure and data flow within applications started to be formalized within **frameworks**, which provided the foundation for building complex software.
+Most software applications, regardless of their business domain, had in common quite a few concerns, such as authentication, routing, state management, and more. To avoid reinventing the wheel for each project, specific logic was extracted in separate **libraries** to enable easy reuse across projects. Code structure and data flow within applications started to be formalized within **frameworks**, which provided the foundation for building complex software.
 
 In addition, [open source](https://en.wikipedia.org/wiki/Open_source) enabled easy distribution and free access to all these libraries and frameworks, allowing developers to focus on the actual application code instead of inventing and implementing foundational software architecture.
 
-Also, commercial **platforms** labelled _low-code/no-code_ started to emerge, providing ready-made building blocks and enabling non-technical persons to build, customize, and publish websites, e-commerce shops, or personal blogs.
+Later on, commercial **platforms** labelled _low-code/no-code_ started to emerge, providing ready-made building blocks and enabling non-technical persons to build, customize, and publish websites, e-commerce shops, or personal blogs.
 
-It's not a coincidence that during this time, the need for developers and the number of developers grew by a significant factor. People were reconverting from other professions, learning to code from online or offline courses. I heard recruiters literally saying _"we're hiring any person that breathes and has a pulse"_.
+<Figure>
+  <Image
+    src={img_need_1}
+    width="1920"
+    height="1080"
+    unoptimized={true}
+    alt="A graph showing an drastic increase in the need for skilled photographers and developers in the ages of digital photography and open source respectively, compared to the previous eras of film photography and raw vanilla code"
+  />
+</Figure>
+
+It's not a coincidence that during this time, the need for developers and the number of developers grew by a significant factor. People were reconverting from other professions, learning to code from online or offline courses. Pre-COVID-19, I heard recruiters literally saying _"we're hiring anyone that breathes and has a pulse"_.
 
 ## Phone cameras
 
 The 3rd and current evolutionary phase of photography started with the introduction of photo cameras on smartphones. Since phones were mass produced on a global scale, virtually "everyone" had a personal camera, whether they needed it or not.
 
-To compensate the low quality of the hardware, especially in regard to optical lens and sensor, images were produced by **software algorithms**. The era of [computational photography](https://vas3k.com/blog/computational_photography/) started. Instead of producing raw images from the optical lens, the phone's software performed complex pre and post-processing steps to create the final image that we would see on the screen.
+To compensate the low quality of the hardware, especially in regard to optical lens and sensor, images were produced by **software algorithms**. The era of [computational photography](https://vas3k.com/blog/computational_photography/) has started. Instead of producing raw images from the optical lens, the phone's software performed complex pre and post-processing steps to create the final image.
 
-Since everybody had a photo camera in their pocket all the time, the need for professional photographers slowly diminished. However, professionals didn't completely disappear. They are still needed when high-quality photography is a requirement.
-
-Therefore, the question of photography related skills is actually context-dependent. For instance, a professional photographer today must have the artistic skills to decide what and how to take the shot, the technical skills to handle their camera, and the post-processing skills to improve and fine-tune the raw data to get the desired result. However, the same person might use their phone to take vacation photos and not be concerned with any of the aforementioned skills.
-
-<Figure caption={<p>Photo by <a href="https://unsplash.com/@soujest">Sou Jest</a> from Unsplash</p>}>
+<Figure
+  caption={
+    <p>
+      Photo by <a href="https://unsplash.com/@soujest">Sou Jest</a> from
+      Unsplash
+    </p>
+  }
+>
   <Image
     src={img_phone}
     width="3270"
@@ -138,46 +191,79 @@ Therefore, the question of photography related skills is actually context-depend
   />
 </Figure>
 
+Since everybody had a photo camera in their pocket all the time, the need for professional photographers slowly diminished. However, professionals didn't completely disappear. They are still needed when high-quality photography is a requirement.
+
+The question of photography related skills is actually context-dependent. For instance, professional photographers today will use their artistic skills to decide what and how to take the shot, the technical skills to handle their camera, and the post-processing skills to improve and fine-tune to reach the desired result. However, the same person might use their phone camera to take vacation photos and not be concerned with any of the aforementioned skills.
+
+In the end, the clear distinction between professional and casual photographers is that **professionals own the tools, while the casual users are owned by the tools**. A professional should be able to workaround situations where the tools are not smart enough: low light, broken light meter, slow autofocus, etc. At the same time, a casual photographer will say _"my camera is not good enough"_.
+
 <Subheading>Agentic coding</Subheading>
 
-Besides generating text or multimedia content, LLMs are also capable to generate code. Remember that LLM comes from "Large Language Models". Even though software code might not look like an actual language to most people, they are written using a **programming language**. What helped LLMs become so good at writing code is the large amount of code available to properly train these models.
+Besides generating text or multimedia content, LLMs are also capable to generate code. Remember that LLM comes from "Large Language Models". Even though software code might not look like an actual language to most people, code is written using a **programming language**. What enabled LLMs become so good at coding is the large amount of code available on the web to properly train these models.
 
-The evolution of tools in the GenAI software ecosystem is one of the fastest we've ever seen. Currently, we don't exactly know if this evolution is accelarating or hitting a plateau, as there are diverging opinions on this topic. 2 years ago LLMs were used only by a tiny minority of early adopters to generate isolated small pieces of code. Nowadays, the amount of developers using agentic coding to implement een complex tasks varies between 25% and 80%, based on various surveys or studies. The increase is obvious and there's no question that most developers will use AI tools eventually.
+The evolution of tools in the GenAI software ecosystem is one of the fastest we've ever seen. Currently, we don't exactly know if this evolution is accelarating or hitting a plateau, as there are diverging opinions on this topic. However, 2 years ago, in 2024, LLMs were used only by a tiny minority of early adopters to generate isolated small pieces of code. Nowadays, the amount of developers using agentic coding to implement complex tasks varies between 25% and 80%, based on various surveys or studies. The increase is obvious and there's no question that most developers will use AI tools eventually.
 
 The agentic coding approach to produce software eliminates, at least to a certain debatable extent, the requirement to know programming language-specific syntax or even general software engineering concepts. Anybody with an internet connection can use free or paid models to generate code.
 
-But there's more. A few strongly opinionated persons evanghelize that since writting code by hand is over, it's pointless to even learn a programming language anymore. As a consequence, you've probably heard that come companies forbid their employees to write code at all. Instead, they must train the AI models through instructions, skills, and tools in order to produce the desired output.
+But there's more. A few strongly opinionated persons evanghelize that since writting code by hand is over, it's pointless to even learn a programming language anymore. Consequentely, you've probably heard that some companies forbid their employees to write code at all. Instead, they must train the AI models through instructions, skills, and tools in order to produce the desired output. So, humans are teaching machines how to do their jobs.
 
-It's not a big surprise that we see massive layoffs nowadays, due to AI evanghelization. The theory is that agents work faster and longer. Not to mention that one developer can spawn multiple agents to work in parallel. Therefore, the agentic throughput is orders of magnitude higher compared with humans writting code by hand.
+<Figure>
+  <Image
+    src={img_need_2}
+    width="1920"
+    height="1080"
+    unoptimized={true}
+    alt="A graph showing a decrease in the need for skilled photographers and developers in the ages of phone cameras and agentic coding respectively"
+  />
+</Figure>
+
+It's not a big surprise that we see massive layoffs nowadays, due to AI evanghelization, since agents work faster, longer and cheaper. Not to mention that one developer can spawn multiple agents to work in parallel. Therefore, the agentic throughput is orders of magnitude higher compared to humans writting code by hand.
+
+And the million dollar question is how low will the demand go for software professionals? There are two ways to look at this dilema.
+
+<Subheading>Scenario 1</Subheading>
+
+One possible scenario is that software will follow the fate of photography. I would call this the **pesimistic scenario**, considering software development jobs.
+
+Humanity won't need as many professional software developers anymore, as premium LLMs are perfectly capable of handling most implementation details at a decent level of quality nowadays. Software produced by non-professionals has no stakes. Poor performance or incorrect behavior doesn't hurt anybody.
+
+However, there's also the critical software found in banks, military, medical, aerospace, or govermental software. Whether it's client-facing or back-office, B2B or B2C, large and scalable software is not trivial to develop. Businesses will always need software professionals to be accountable for the delivered code, but also to be able to workaround the shortcomings of AI models.
+
+So, highly skilled professionals will always be needed, but seemingly in a smaller amount.
+
+<Subheading>Scenario 2</Subheading>
+
+A second more **optimistic scenario** is one where nothing drastic changes on the long run. There are various arguments to support this posibility.
+
+In the pre-AI era, companies used to hire more people to get more work done. With agents, less people are needed to get the same results. As a consequence, large companies cut their costs by letting their employees go. However, at some point, using AI tools will become the de facto norm. So, companies will want to increase productivity, eventually hiring more people. 
+
+A potential shift could be the migration of developers from service-oriented companies directly to business owners. Laid off developers could find new jobs by providing software services to businesses directly. Think of [FDEs](https://techcrunch.com/2026/07/30/forward-deployed-engineers-are-the-ai-industrys-latest-talent-obsession), but independent of an AI company. Since code is cheap to write, more business owners will afford to build their custom software.
+
+A third point of discussion is the occurence of the [Jevons paradox](https://en.wikipedia.org/wiki/Jevons_paradox). Developers will delegate more and more work, run multiple agents concurrently, and tackle increasingly ambitious tasks. Eventually, the same number of people will be required to monitor, review, fix and optimize the agents' output. It's not a surprise that some developers are [working more](https://leaddev.com/ai/addictive-agentic-coding-has-developers-losing-sleep), even though they use highly efficient AI tools.
+
+Lastly, there is one major difference between photography and software that I haven't highlighted yet. Taking photos is a one-time effort. You shoot, process the photo, deliver the result, end of story. On the other hand, software is never finished. Software grows, changes, and evolves over years or even decades. Not to mention that software requires maintenance: debugging, fixing, updating, migrating, etc. This effort could be delegated to fully autonomous agents, however granting this level of control is a risk that could [backfire](https://qz.com/companies-rehiring-workers-ai-layoffs-automation-070126). One way or another, business owners still need engineers to be responsible for the engineering part of their business.
 
 ---
 
-And here's where we reach the culminating point of this whole blog post. Is the fate of software development really the one described by Mr. Huang? Should we stop learning software development? Should new comers forget about learning programming languages? Should schools teach AI tooling instead of software curricula?
+To conclude, in both scenarios, the casual people would use vibe coding, without any tehnical knowledge. At the other extreme, professionals working in critical or high-risk domains, will definitely need technical skills and deep software engineering knowledge to make sure that software works within confined limits, with or without AI agents.
 
-That's probably the million dollar question that nobody can answer, because we cannot see the future. We can only have opinions on the topic. And my simple answer would be "No". **If you want to be a professional software developer, you should definitely learn software development.** This includes programming paradigms, languages, and frameworks along with general engineering skills.
+The big question lies in the middle, between these 2 extremes. Will all the enthusiasts, semi-professionals and professionals working on **non-critical software** need any technical skills to develop software? As a professional, 100% yes.
 
 Why? Because if you have a phone with a "good" camera doesn't make you a photographer. Nobody will pay you to take photos with your phone. You'll need an actual photo camera, learn how to use it, and get a grasp on the artistic and technical skills to be able to produse quality photos consistently.
 
-Similarly, just because you have an AI tool that writes the code for you doesn't make you a software developer. Nobody will pay you to develop, deploy and maintain software. You'll need to learn enough software development to understand the AI tools output, but also to know what to ask them to do.
+Similarly, just because you have an AI tool that writes the code for you doesn't make you a software developer. Nobody will pay you to develop, deploy and maintain software. You'll need to learn enough software development to understand and trust the AI tools output.
 
 > Using agents to **develop software** is not the same with being a **software developer** that uses agents.
 
-One possible scenario is where software will follow the fate of photography.
+However, are technical skills all that you need? Absolutely no. But this has always been the case. The valuable developers were always the ones with strong soft skills, motivated and pasionate, that can adapt to change but also challenge decisions, reliable and trustworthy, while being capable to deliver quality results.
 
-Humanity won't need as many professional software developers anymore, because solving basic and simple software problems would be trivial and available to anyone, similar to taking photos using the smartphone. Software produced by non-professionals has no stakes. Poor performance or incorrect behavior doesn't really hurt anybody.
+The remaining unanswered question is whether the next generation will (need to) learn a programming language or not, as there are conflicting opinions on the topic. I plan to touch on this subject in a future analysis.
 
-At the other end, we have the critical and serios software. Think of banks, military, medical, aerospace, govermental, or even commercial software. Whether it's client-facing or back-office, B2B or B2C, a web application or a CI tool, large and scalable software is not trivial to develop. Additionally, serios companies hold developers accountable for the code that they deliver. Therefore, whoever controls the LLM writting the code must be able to understand the output and it's consequences. At professional level, I don't see how anyone could perform without knowing the programming language, the frameworks being used, and the general engineering skills to produce high-quality results.
-
+<Subheading>Further reading</Subheading>
 <br />
 
-Another scenario that I forsee is one where nothing really changes on the long run.
-
-Before AI tooling, companies used to hire more people to get more work done. With LLMs, less people are needed to get the same results, which means cost reduction. However, at some point, using AI tooling will become the de facto norm, and companies will want to be more productive, resulting in hiring people back.
-
-Another argument supporting this scenario is the cost of AI tooling. Currently, you can get $20 or $100 monthly subscriptions to get access to highly capable models. However, prices will never be cheaper than this. The real cost is expected to increase a lot in the upcoming years. Therefore, hiring people to use cheaper, less capable models, might make more sense for companies, from an economic point of view.
-
-Lastly, there is one major difference between photography and software that I haven't highlighted yet. Photos are a one-time effort. Once you took it, it won't change. On the other hand, software is never finished. Software grows, changes, and evolves. Not to mention that software requires maintenance: debugging, fixing, updating, or migrating. This effort could be theoretically automated by agents, but in practice I hardly believe it will work as expected. In the end, you'll still need people to be responsible for all these tasks.
-
-<br />
-
-To conclude, writting this article made me optimistic about the future of software development. Any additional knowledge will only make us more valuable as professionals. So, let's keep on learning and teaching.
+- [Coding Is Dead (...But It Still Smells Funny)](https://adamtornhill.substack.com/p/coding-is-dead-but-it-still-smells) by Adam Tornhill
+- [The Center Has a Bias](https://lucumr.pocoo.org/2026/4/11/the-center-has-a-bias/) by Armin Ronacher
+- [Thoughts on slowing the fuck down](https://mariozechner.at/posts/2026-03-25-thoughts-on-slowing-the-fuck-down/) by Mario Zechner
+- [When Everything Has Changed, What Do We Do Next?](https://css-tricks.com/when-everything-has-changed/) by Andy Bell
+- [Code Review in the Age of AI](https://addyo.substack.com/p/code-review-in-the-age-of-ai) by Addy Osmani
