@@ -46,7 +46,7 @@ export default function About() {
         <figure className={styles.photo}>
           <Image
             src={`/images/andrei-pfeiffer.png`}
-            layout={"fill"}
+            fill
             unoptimized={true}
             alt={"Andrei Pfeiffer black and white close-up photo"}
           />
@@ -184,23 +184,11 @@ export default function About() {
             <p>
               Last, but not least, I enjoy sharing my knowledge during meetup
               and conference{" "}
-              <Link href="/talks">
-                <a>
-                  <strong>talks</strong>
-                </a>
-              </Link>
+              <Link href="/talks"><strong>talks</strong></Link>
               , hands-on{" "}
-              <Link href="/workshops">
-                <a>
-                  <strong>workshops and trainings</strong>
-                </a>
-              </Link>
+              <Link href="/workshops"><strong>workshops and trainings</strong></Link>
               , or in written{" "}
-              <Link href="/blog">
-                <a>
-                  <strong>articles</strong>
-                </a>
-              </Link>
+              <Link href="/blog"><strong>articles</strong></Link>
               .
             </p>
           </section>

@@ -7,7 +7,7 @@ import { TOC, LinkTo } from "../toc";
 import { meta } from "./meta";
 
 export { meta } from "./meta";
-const CURRENT_PART = 6;
+export const CURRENT_PART = 6;
 
 export default ({ children }) => <BlogPost meta={meta}>{children}</BlogPost>;
 
@@ -80,7 +80,7 @@ So, let's improve the type definitions to convey more information about the data
 
 Whenever we have to deal with a limited set of values, it's very helpful to define them separately:
 
-```ts{11}
+```ts {11}
 const MessageStatus = {
     Unsent: 0,
     Sent: 1,
@@ -117,7 +117,7 @@ The above declaration includes additional valuable information, regardless if we
 
 An alternative to Enums is to define all possible values as a Union of literal types. This applies especially for `string` values, because they are self-explanatory and don't require an additional key to explain the value. For instance, we might deal with 2 types of messages:
 
-```ts{6}
+```ts {6}
 type MessageType = "text" | "comment";
 
 type Message = {
@@ -222,7 +222,7 @@ type LastReadMessage = Record<number, number>;
 
 However, the above code doesn't describe what those `number` types represent. A self-explanatory approach, without using code comments, is to extract the primitive `number` into 2 differently named type aliases to describe their nature:
 
-```ts{3}
+```ts {3}
 type ChatRoomId = number;
 type MessageId = number;
 type LastReadMessage = Record<ChatRoomId, MessageId>;

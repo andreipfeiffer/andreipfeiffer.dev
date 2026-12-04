@@ -98,7 +98,8 @@ export default function Talks() {
               src={`/images/talks/${talk.image.path}`}
               width={1920}
               height={1080}
-              layout="responsive"
+              sizes="100vw"
+              style={{ width: "100%" }}
               alt=""
             />
           )}

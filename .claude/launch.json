@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dev",
+      "runtimeExecutable": "/Users/andreipfeiffer/.nvm/versions/node/v26.1.0/bin/node",
+      "runtimeArgs": ["node_modules/next/dist/bin/next", "dev", "--webpack", "-p", "8001"],
+      "port": 8001
+    }
+  ]
+}

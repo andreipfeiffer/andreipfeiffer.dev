@@ -87,7 +87,7 @@ const button = document.querySelector(".submit");
 
 To fix this behavior and to enforce strict null checks in this case, we'll have to **explicitly define the properties as optional**:
 
-```ts{2}
+```ts {2}
 type HashMap = {
   [key in string]?: boolean; // notice the "?"
 };
@@ -128,7 +128,7 @@ My buddy [Titian](https://twitter.com/TitianCernicova) highlighted that in versi
 
 <Side header={{ file: "tsconfig.json", lang: "JSON" }}>
 
-```json{3}
+```json {3}
 {
   "compilerOptions": {
     "noUncheckedIndexedAccess": true
@@ -140,7 +140,7 @@ My buddy [Titian](https://twitter.com/TitianCernicova) highlighted that in versi
 
 As mentioned in the docs, setting it to `true` in `tsconfig.json` will _add `undefined` to any un-declared field in the type_.
 
-```ts{2}
+```ts {2}
 type HashMap = {
   // notice the lack of optional specifier
   [key in string]: boolean;

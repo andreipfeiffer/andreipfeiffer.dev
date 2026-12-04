@@ -13,7 +13,7 @@ import img_dark from './good-practices-dark.gif';
 
 import { meta } from "./meta";
 export { meta } from "./meta";
-const CURRENT_PART = 2;
+export const CURRENT_PART = 2;
 
 export default ({ children }) => <BlogPost meta={meta}>{children}</BlogPost>;
 
@@ -63,12 +63,12 @@ The <LinkTo part={1} hash="specificity-wars">specificity wars</LinkTo> are among
 
 Sometimes we tend to be overzealous when writing CSS selectors instead of keeping them simple. For example, defining **overly specific CSS selectors** by abusing [descendant combinators](https://developer.mozilla.org/en-US/docs/Web/CSS/Descendant_combinator) will always result in high specificity.
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 ```css
 /* ❌ AVOID: overspecific selector (1.4.3 specificity) */
 #header .main_menu ul li.item a.link {}
 ```
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 Let's analyze this code for a second:
 
@@ -80,7 +80,7 @@ Let's analyze this code for a second:
 
 Thus, the above selector could be easily simplified, reducing its specificity:
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 ```css
 /* 👍 BETTER: less specific selector (0.2.0 specificity) */
 .main_menu .link {}
@@ -88,7 +88,7 @@ Thus, the above selector could be easily simplified, reducing its specificity:
 /* ✅ IDEAL: simple selector (0.1.0 specificity) */
 .main_menu_link {}
 ```
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 ### Excessive nesting
 
@@ -175,7 +175,7 @@ A rule of thumb used to say that _CSS selectors should not have more than 2 desc
 
 Another problem of high specificity is that it typically correlates with tight coupling between CSS selectors and the HTML structure. Mimicking the HTML structure in our stylesheets will usually produce **rigid CSS code**, requiring us to adjust the corresponding CSS selectors whenever we change the HTML structure.
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 ```scss
 // ❌ AVOID: unneeded "nav" ancestor
 .main_menu nav .link {}
@@ -186,7 +186,7 @@ Another problem of high specificity is that it typically correlates with tight c
 // ✅ IDEAL: using a single class
 .main_menu_link {}
 ```
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 Whenever we have more than 2 selectors in a style definition, we should be safe to remove the ones in the middle, ideally reducing the whole selector to a single class.
 
@@ -194,7 +194,7 @@ Whenever we have more than 2 selectors in a style definition, we should be safe 
 
 Whenever we specify the element's type along with its CSS class, we deal with overqualified selectors, which should be avoided:
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 ```css
 /* ❌ AVOID: unneeded and overqualified selector */
 li.item {}
@@ -202,7 +202,7 @@ li.item {}
 /* ✅ IDEAL: class name only */
 .item {}
 ```
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 The problem with overqualified selectors is two-fold:
 
@@ -213,7 +213,7 @@ The problem with overqualified selectors is two-fold:
 
 Tight coupling is also related to **strict combinator selectors** such as [child combinator](https://developer.mozilla.org/en-US/docs/Web/CSS/Child_combinator) or [adjacent sibling combinator](https://developer.mozilla.org/en-US/docs/Web/CSS/Adjacent_sibling_combinator), as they reflect a specific HTML structure.
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 ```css
 /* ❌ What if we need to wrap the .logo in a <div />? */
 .header > .logo {}
@@ -221,7 +221,7 @@ Tight coupling is also related to **strict combinator selectors** such as [child
 /* ❌ What if we need to display the label first? */
 .checkbox + .label {}
 ```
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 Scenarios that absolutely require using strict combinator selectors are very scarce. Therefore, **it's advisable to use classes instead**, as they scale better.
 
@@ -256,7 +256,7 @@ At some point, we want to reuse the `.profile` content block on a different page
 
 <SideBySide left={{lang: "HTML", file: "post-details.html"}}  right={{lang: "CSS", file: "style.css"}}>
 
-```html{1-2,9}
+```html {1-2,9}
 <div id="post-details">
   <img src="..." class="image" />
 
@@ -268,7 +268,7 @@ At some point, we want to reuse the `.profile` content block on a different page
 </div>
 ```
 
-```css{1-4}
+```css {1-4}
 #post-details .image {
   /* 😈 IDs have higher specificity than classes */
   border: 10px grey solid;
@@ -294,19 +294,19 @@ The last time I checked, [foreseeing](<https://en.wikipedia.org/wiki/Foresight_(
 
 It happened to me so many times to think that _"we'll never have more than one Contact Form"_, only to find out one week later that we needed to add a _Subscribe Form_, which looked mostly as the existing _Contact Form_.
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 ```css
 /* ❌ code smell which proves that we cannot foresee the usage of code blocks */
 #contact-form,
 #subscribe-form {}
 ```
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 <br />
 
 Therefore, to prevent any of the problems mentioned above, we should avoid applying styles on ID selectors altogether and **use classes instead**:
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 ```css
 /* ❌ Avoid using ID selectors in CSS */
 #contact-form {}
@@ -314,7 +314,7 @@ Therefore, to prevent any of the problems mentioned above, we should avoid apply
 /* ✅ Prefer classes instead */
 .contact-form {}
 ```
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 <Note>
   It's perfectly fine to use IDs in HTML for{" "}
@@ -379,20 +379,20 @@ Thus, the **styles will be coupled with the markup**. We cannot change the marku
 
 Nevertheless, **adding new markup** could also be problematic when using type selectors. For example, existing CSS rules could match newly added markup, **rendering unexpected results**.
 
-<!-- Another really annoying problem we might encounter when working with type selectors occurs when adding new HTML markup. -->
+{/* Another really annoying problem we might encounter when working with type selectors occurs when adding new HTML markup. */}
 
 Let's consider the following scenario:
 
 <SideBySide left={{lang: "HTML", file: "index.html"}}  right={{lang: "CSS", file: "style.css"}}>
 
-```html{3}
+```html {3}
 <div class="card">
   <h2>Title</h2>
   <strong>Keywords</strong>
 </div>
 ```
 
-```css{1}
+```css {1}
 .card strong {
   font-size: 0.75em;
   color: grey;
@@ -408,7 +408,7 @@ Let's consider the following scenario:
 
 Now, it's not uncommon to add other HTML markup, at some point, that might also include a `<strong>` element:
 
-```html{6}
+```html {6}
 <div class="card">
   <h2>Title</h2>
   <strong>Keywords</strong>
@@ -427,7 +427,7 @@ The problem is that both `<strong>` elements will share the same styles, which m
 
 The solution for preventing the aforementioned problems is quite simple: avoid targetting HTML tags in CSS and **use explicit classes** instead.
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 ```css
 /* ❌ AVOID tag selector */
 .card strong {}
@@ -438,7 +438,7 @@ The solution for preventing the aforementioned problems is quite simple: avoid t
 /* ✅ IDEAL: single classes are ideal */
 .card_keyword {}
 ```
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 As a result, changing the markup will not affect the styles. In addition, classes provide better styles isolation, preventing unexpected results when updating the markup.
 

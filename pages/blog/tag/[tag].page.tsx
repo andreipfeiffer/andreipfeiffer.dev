@@ -37,13 +37,11 @@ export default function PostsByTag(props: Props) {
 
       <Grid>
         <Grid.Col span={12}>
-          <Link href="/blog">
-            <a className={styles.back}>
-              <Flex type="inline" gap="16" align="center" as="span">
-                <Arrow direction={"left"} />
-                <Text size="m01">Back to Blog</Text>
-              </Flex>
-            </a>
+          <Link href="/blog" className={styles.back}>
+            <Flex type="inline" gap="16" align="center" as="span">
+              <Arrow direction={"left"} />
+              <Text size="m01">Back to Blog</Text>
+            </Flex>
           </Link>
 
           <Spacer vertical={breakpoint ? "40" : "24"} />

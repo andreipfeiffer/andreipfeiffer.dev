@@ -19,20 +19,19 @@ export function Tag({ tag, type, active }: Props) {
   const tag_style = { ["--tag-color"]: color } as React.CSSProperties;
 
   return (
-    <Link href={`/blog/tag/${tag}`}>
-      <a
-        style={tag_style}
-        className={classNames(styles.tag, {
-          [styles.large]: type !== "sm",
-          [styles.inverted]: text === "light",
-          [styles.filled]: type === "filled",
-          [styles.active]: active,
-        })}
-      >
-        <Text size="h06" as="strong" display="block" color="default">
-          {name}
-        </Text>
-      </a>
+    <Link
+      href={`/blog/tag/${tag}`}
+      style={tag_style}
+      className={classNames(styles.tag, {
+        [styles.large]: type !== "sm",
+        [styles.inverted]: text === "light",
+        [styles.filled]: type === "filled",
+        [styles.active]: active,
+      })}
+    >
+      <Text size="h06" as="strong" display="block" color="default">
+        {name}
+      </Text>
     </Link>
   );
 }

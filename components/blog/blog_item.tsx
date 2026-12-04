@@ -37,19 +37,17 @@ export function BlogItem({ post }: Props) {
 
         <Spacer vertical="24" />
 
-        <Link href={`/blog/${id}`}>
-          <a className={styles.link}>
-            <h2 className={styles.title}>
-              {meta.title}
-              {meta.subtitle && (
-                <Text color="muted" className={styles.subtitle}>
-                  {meta.subtitle}
-                </Text>
-              )}
-            </h2>
-            <Spacer vertical="24" />
-            <Text as="p">{meta.intro}</Text>
-          </a>
+        <Link href={`/blog/${id}`} className={styles.link}>
+          <h2 className={styles.title}>
+            {meta.title}
+            {meta.subtitle && (
+              <Text color="muted" className={styles.subtitle}>
+                {meta.subtitle}
+              </Text>
+            )}
+          </h2>
+          <Spacer vertical="24" />
+          <Text as="p">{meta.intro}</Text>
         </Link>
       </Grid.Col>
     </Grid>

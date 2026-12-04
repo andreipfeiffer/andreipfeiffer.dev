@@ -48,7 +48,7 @@ When testing the primary effect of a function, ideally we'd want to assert the e
 
 Let's look at one example of testing the direct effect of `getUserProfile()`. For simplicity, we won't use any Subscriptions or Extra Members in this test.
 
-```ts{12}
+```ts {12}
 test("getUserProfile() should return aggregated data", async () => {
   // arrange
   const user = await addUser();
@@ -92,7 +92,7 @@ However, having a lot of tests that assert the entire data structure comprehensi
 
 To begin with a simple use case, let's test that _buying Extra Members increments the available count on the UserProfile_:
 
-```ts{9}
+```ts {9}
 test("Buying Extra Members should increment the UserProfile availability count", async () => {
   // arrange
   const user = await addUser();
@@ -111,7 +111,7 @@ Considering that we already have the test from the previous section, which asser
 
 Now let's move on to a more involved example. Let's test that when _assigning Extra Members, the available count on the UserProfile decrements_:
 
-```ts{11-17}
+```ts {11-17}
 test("Assigning Extra Members should decrement the UserProfile availability count", async () => {
   // arrange
   const user = await addUser();

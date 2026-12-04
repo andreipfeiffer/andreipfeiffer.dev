@@ -21,9 +21,7 @@ export default function Contact() {
 
         <Text>
           If you think there should have been a page here, please{" "}
-          <Link href="/contact">
-            <a>let me know</a>
-          </Link>
+          <Link href="/contact">let me know</Link>
           .
           <br />
           <strong>Thank you for your understanding.</strong>

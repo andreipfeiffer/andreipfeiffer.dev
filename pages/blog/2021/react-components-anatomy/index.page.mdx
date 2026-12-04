@@ -12,8 +12,8 @@ If you're working with React, you've probably noticed that there are numerous wa
 
 This article describes in detail my own approach to defining React component files and the rationale for each decision. It covers only **function components** syntax with **TypeScript**, but the content is also relevant with plain JavaScript or other type-checkers.
 
-<!-- This approach isn't necessarily better than others; it's only **my personal method**.
-And as we're constantly [learning and improving](/blog/complementary-learning), some parts presented here might change as well in time, so this article only reflects **my current approach**. -->
+{/* This approach isn't necessarily better than others; it's only **my personal method**.
+And as we're constantly [learning and improving](/blog/complementary-learning), some parts presented here might change as well in time, so this article only reflects **my current approach**. */}
 
 <Subheading uppercase>Table of contents:</Subheading>
 
@@ -37,7 +37,7 @@ You can also [skip to the complete example](#complete-example) if you're not int
 
 The top section of a component file consists of the dependencies list, typically ES import statements. There are different categories of dependencies, and I prefer to group and separate them. This helps me have a better overview and easily visualize the component's complexity regarding its dependencies types.
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 ```tsx
 // external imports
 import React from "react";
@@ -53,7 +53,7 @@ import { Subscribe } from "./subscribe";
 // styles
 import styles from "./article.module.scss";
 ```
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 <Subheading>External imports</Subheading>
 
@@ -536,7 +536,7 @@ Here's a complete typical React component file. The implementation details are l
 
 <br />
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 ```tsx
 // 1️⃣ dependencies imports
 import React from "react";
@@ -601,7 +601,7 @@ export function Article(props: Props) {
 // 9️⃣ pure functions
 function getInitials(str: string) { /*...*/ }
 ```
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 ## To conclude
 

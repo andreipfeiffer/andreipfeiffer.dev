@@ -159,7 +159,7 @@ type Filter = typeof EMPTY_FILTER;
 
 However, we can specify the type explicitly, using type assertions:
 
-```tsx{2}
+```tsx {2}
 const EMPTY_FILTER = {
   order: "asc" as "asc" | "desc",
 };
@@ -197,7 +197,7 @@ type User = typeof EMPTY_USER;
 
 Of course, like before, we need to use **type assertions** to give hints to the type system about the expected types:
 
-```tsx{3}
+```tsx {3}
 const EMPTY_USER = {
   badges: ["novice"],
   followers_list: [] as number[], // ✅

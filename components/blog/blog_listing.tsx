@@ -1,4 +1,3 @@
-import Link from "next/link";
 import React from "react";
 
 import { Post } from "../../lib/blog";
@@ -78,17 +77,18 @@ export function BlogListing(props: BlogListingProps) {
       const arrow_text = current_page === total_pages ? "" : "Previous";
 
       return (
-        <Link
-          passHref
+        <Button
+          size="large"
+          as="link"
           href={
             current_page - 1 === 1 ? `/blog` : `/blog/page/${current_page - 1}`
           }
+          title="Previous page"
+          direction="left"
         >
-          <Button size="large" as="a" title="Previous page" direction="left">
-            <Arrow direction="left" text={arrow_text} color="dark" />
-            {content}
-          </Button>
-        </Link>
+          <Arrow direction="left" text={arrow_text} color="dark" />
+          {content}
+        </Button>
       );
     }
 
@@ -108,12 +108,16 @@ export function BlogListing(props: BlogListingProps) {
       const arrow_text = current_page === 1 ? "" : "Next";
 
       return (
-        <Link passHref href={`/blog/page/${current_page + 1}`}>
-          <Button size="large" as="a" title="Next page" direction="right">
-            {content}
-            <Arrow direction="right" text={arrow_text} color="dark" />
-          </Button>
-        </Link>
+        <Button
+          size="large"
+          as="link"
+          href={`/blog/page/${current_page + 1}`}
+          title="Next page"
+          direction="right"
+        >
+          {content}
+          <Arrow direction="right" text={arrow_text} color="dark" />
+        </Button>
       );
     }
 

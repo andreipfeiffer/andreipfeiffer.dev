@@ -25,10 +25,12 @@ export function Footer() {
       <nav aria-label="Footer navigation" className={styles.footer_nav}>
         <Flex type="stack" gap="24">
           {pages.map(({ text, url }) => (
-            <MainLink href={url} key={text}>
-              <a className={styles.footer_nav_item}>
-                <Text size="h05">{text}</Text>
-              </a>
+            <MainLink
+              href={url}
+              key={text}
+              className={styles.footer_nav_item}
+            >
+              <Text size="h05">{text}</Text>
             </MainLink>
           ))}
         </Flex>
@@ -36,9 +38,7 @@ export function Footer() {
 
       <Text size="m02">
         <a href="/contact">Get in touch</a> or{" "}
-        <Link href="/subscribe">
-          <a>subscribe</a>
-        </Link>{" "}
+        <Link href="/subscribe">subscribe</Link>{" "}
         for updates.
       </Text>
 

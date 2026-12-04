@@ -61,7 +61,7 @@ To get to the root of the problem, we needed a way to tap into the npm installat
 
 Running `npx slow-deps` on the repository will output the install time for all dependencies in `package.json`, sorted from slowest to fastest:
 
-```md{9}
+```md {9}
 $ npx slow-deps
 
 npx: installed 86 in 15.755s
@@ -89,7 +89,7 @@ So far, we know what exactly is causing the problem, but we don't know why. So a
 
 Apparently, `react-toolbox` was **installed directly from a github repository**, not from the npm registry. The reason for this is that the package was abandoned in the past, so we had to fork it and maintain our own version of the library.
 
-```json{8}
+```json {8}
 {
   "dependencies": {
     "@storybook/addon-essentials": "6.4.8",

@@ -13,7 +13,7 @@ import img_dark from './atomic-css-dark.gif';
 
 import { meta } from "./meta";
 export { meta } from "./meta";
-const CURRENT_PART = 6;
+export const CURRENT_PART = 6;
 
 export default ({ children }) => <BlogPost meta={meta}>{children}</BlogPost>;
 
@@ -55,13 +55,13 @@ Fundamentally, the motivation for Atomic CSS is to _"avoid the headache of writi
 
 **Atomic CSS** consists of a collection of _"atomic"_, _non-semantic_, _single-purpose_, _utility CSS classes_. They typically include a single CSS rule which fully conveys their implementation, not their meaning.
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 ```css
 /* non-semantic CSS classes */
 .text-red { color: #ff2222; }
 .text-green { color: #11ee11; }
 ```
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 The above class names explicitly describe what they do: _"display red/green text"_. Consequently, anyone on the team can easily reference them directly in their HTML markup without touching their CSS files.
 
@@ -69,13 +69,13 @@ The above class names explicitly describe what they do: _"display red/green text
 
 It's worthnoting that there's a subtle, but significant difference between semantic and non-semantic names, even if they include the same implementation:
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 ```css
 /* semantic class names, describing the content */
 .text-error { color: #ff2222; }
 .text-success { color: #11ee11; }
 ```
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 <br />
 
@@ -144,7 +144,7 @@ However, completely switching to an Atomic mindset requires additional work. Usi
 
 To begin with, we don't write CSS when new styling is required. Instead, we **define the required CSS classes upfront**, taking all the required combinations into account. So, for instance, considering text alignment options, we'll define several CSS classes:
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 ```css
 /* atomic CSS classes for text alignment */
 .text-left { text-align: left; }
@@ -152,7 +152,7 @@ To begin with, we don't write CSS when new styling is required. Instead, we **de
 .text-right { text-align: right; }
 .text-justify { text-align: justify; }
 ```
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 Since all the required CSS code is defined beforehand, we **won't be adding new CSS code** in the long term. Instead, we will only reuse existing CSS classes. Thinking about it, most **maintenance and scalability CSS issues simply disappear**.
 
@@ -207,11 +207,11 @@ The syntax, on the other hand, is even less intuitive than the previous framewor
 
 In 2017, [**Tailwind CSS**](https://tailwindcss.com/) was released, supporting even [pseudo-elements](https://tailwindcss.com/docs/hover-focus-and-other-states#pseudo-elements) which are generally tricky to implement with Atomic CSS approaches. Tailwind also gained a lot of popularity in a relatively short amount of time, according to [State of CSS](https://2021.stateofcss.com/en-US/technologies/css-frameworks/) and [npm trends](https://www.npmtrends.com/basscss-vs-tachyons-vs-tailwindcss-vs-atomizer).
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 ```html
 <p class="block text-center font-bold text-black opacity-50 hover:opacity-100"></p>
 ```
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 It's worth noticing the return to more verbose and self-explanatory class names.
 

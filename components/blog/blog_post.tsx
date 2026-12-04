@@ -34,7 +34,7 @@ export function BlogPost(props: Props) {
   const { breakpoint } = useBreakpoint();
 
   // not very accurate, but good enough
-  const readTime = readingTime(getReactNodeText(children));
+  const readTime = readingTime(getReactNodeText(getMdxContent(children)));
   const readTimePercent = (Math.ceil(readTime.minutes) * 100) / MAX_READ_TIME;
 
   const [email, setEmail] = React.useState("");
@@ -77,13 +77,11 @@ export function BlogPost(props: Props) {
         <header>
           <Fullpage>
             <Grid.Full className={styles.title}>
-              <Link href="/blog">
-                <a onClick={goBack} className={styles.back}>
-                  <Flex type="inline" gap="16" align="center" as="span">
-                    <Arrow direction={"left"} />
-                    <Text size="m01">Back to Articles</Text>
-                  </Flex>
-                </a>
+              <Link href="/blog" onClick={goBack} className={styles.back}>
+                <Flex type="inline" gap="16" align="center" as="span">
+                  <Arrow direction={"left"} />
+                  <Text size="m01">Back to Articles</Text>
+                </Flex>
               </Link>
 
               <Spacer vertical={breakpoint ? "40" : "24"} />
@@ -221,9 +219,7 @@ function Draft() {
           <br />
           <Text>
             Please{" "}
-            <Link href="/subscribe">
-              <a>subscribe</a>
-            </Link>{" "}
+            <Link href="/subscribe">subscribe</Link>{" "}
             to get notified as soon as it will be published.
           </Text>
         </Grid.Full>
@@ -232,10 +228,25 @@ function Draft() {
   );
 }
 
-function getReactNodeText(node: React.ReactElement): string {
+/**
+ * MDX passes the post body to the layout as a single, not yet rendered,
+ * content element. Render it (it's a plain function, without hooks) to get
+ * the element tree, so we can extract its text.
+ */
+function getMdxContent(node: React.ReactNode): React.ReactNode {
+  if (React.isValidElement<{ children?: React.ReactNode }>(node)) {
+    const { type, props } = node;
+    if (typeof type === "function" && props.children === undefined) {
+      return (type as (props: unknown) => React.ReactNode)(props);
+    }
+  }
+  return node;
+}
+
+function getReactNodeText(node: React.ReactNode): string {
   if (node instanceof Array) return node.map(getReactNodeText).join("");
 
-  if (typeof node === "object" && node)
+  if (React.isValidElement<{ children?: React.ReactNode }>(node))
     return getReactNodeText(node.props.children);
 
   if (["string", "number"].includes(typeof node)) return String(node);

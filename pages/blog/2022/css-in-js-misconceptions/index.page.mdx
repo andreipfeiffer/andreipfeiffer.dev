@@ -79,7 +79,7 @@ No. CSS-in-JS as a paradigm is framework agnostic.
 
 While it's true that some CSS-in-JS libraries are specifically built for React, the large majority of them are [framework agnostic](https://css-tricks.com/a-thorough-analysis-of-css-in-js/#aa-react-specific-or-framework-agnostic). Any library that generates CSS class names can be used with any JavaScript framework, or with no framework at all:
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 
 ```jsx
 import { css } from "goober";
@@ -91,7 +91,7 @@ const title_styles = css({ color: "blue" });
 const template = `<h1 class="${title_styles}"> Title </h1>`
 ```
 
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 Additionally, [JSS](https://cssinjs.org/) is the first CSS-in-JS library, which is also maintained today. Even though JSS added a React plugin later on, it was initially built without React in mind.
 
@@ -113,7 +113,7 @@ Inline styles have limited support for CSS syntax, making it impossible to defin
 
 The [css prop](https://emotion.sh/docs/css-prop#use-the-css-prop) method used by Emotion resembles inline styles definition, but under the hood, it actually generates unique CSS class names similar to CSS Modules or any other CSS-in-JS library.
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 
 ```jsx
 /** @jsx jsx */
@@ -126,7 +126,7 @@ const Title = <h1 css={{ color: "blue" }}>Title</h1>;
 <h1 class="css-bp9m3j">Title</h1>
 ```
 
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 
 ### Does CSS-in-JS support all CSS syntax?
@@ -151,7 +151,7 @@ No. Styled components is only one of the CSS-in-JS libraries, which also popular
 
 One of the popular libraries that use CSS-in-JS is called [styled-components](https://styled-components.com/). Furthermore, they also introduced a new way to apply the JS styles to the desired HTML elements, a technique which is also called **Styled components**.
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 
 ```jsx
 import { styled } from "styled-components";
@@ -160,7 +160,7 @@ import { styled } from "styled-components";
 const Title = styled("h1")({ color: "blue" });
 ```
 
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 This approach eliminates the mapping between HTML elements and their styles, returning a new component with the CSS class name(s) already applied. This contrasts with the standard CSS approach, which implies defining the styles separately and attaching them to existing HTML elements. Other CSS-in-JS libraries, like [Emotion](https://emotion.sh/docs/styled), [Goober](https://goober.js.org/api/styled/), [Stitches](https://stitches.dev/docs/api#styled), or [Compiled](https://compiledcssinjs.com/docs/api-styled), also support this approach.
 
@@ -176,7 +176,7 @@ No. Standard CSS syntax using `kebab-case` is also supported.
 
 The object styles syntax, which uses `camelCase` CSS rules, is one way to define CSS-in-JS styles. The alternative is the **tagged templates syntax**, supported by libraries like [styled-components](https://styled-components.com/docs/advanced#tagged-template-literals), [Emotion](https://emotion.sh/docs/css-prop#string-styles), [Goober](https://goober.js.org/api/styled/#tagged-templates-functions), and [Compiled](https://compiledcssinjs.com/docs/api-css-prop#template-literal-rules), allowing developers to write styles exactly like regular CSS.
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 
 ```jsx
 import { css } from "goober";
@@ -187,7 +187,7 @@ const title = css`
 `;
 ```
 
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 What **_is true_** is that **object syntax** is the preferred method for [CSS-in-JS styles definition](https://css-tricks.com/a-thorough-analysis-of-css-in-js/#aa-styles-definition-syntax), as it is simpler, more lightweight, and more optimal than template strings. As styles are eventually computed as JavaScript code, defining them directly as objects doesn't require additional string parsing.
 
@@ -237,9 +237,9 @@ However, any CSS-related tooling requires some sort of processing, performed dur
 
 Considering that any CSS-in-JS library already provides everything other tools offer, we would actually replace multiple build steps with a single one.
 
-<!-- ### CSS-in-JS processing overhead JS -> CSS
+{/* ### CSS-in-JS processing overhead JS -> CSS
 
-asd -->
+asd */}
 
 ### Does CSS-in-JS ship additional code?
 
@@ -316,9 +316,9 @@ Therefore, we can colocate styles for relatively small components with CSS-in-JS
 
 On the other hand, with regular CSS, we have only one option.
 
-<!-- ### Is CSS-in-JS less performant?
+{/* ### Is CSS-in-JS less performant?
 
-It depends... -->
+It depends... */}
 
 ---
 

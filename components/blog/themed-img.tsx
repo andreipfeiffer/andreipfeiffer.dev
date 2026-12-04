@@ -41,7 +41,8 @@ export function ThemedImg({ dark, light, alt, ...props }: Props) {
           // which also includes a fade-in transition
           setTimeout(() => ref.current?.classList.remove(styles.hide), 300);
         }}
-        layout={"responsive"}
+        sizes="100vw"
+        style={{ width: "100%" }}
         unoptimized={true}
         alt={alt}
         {...props}

@@ -46,12 +46,15 @@ type MenuItemProps = {
 function MenuItem({ text, href, exact = false }: MenuItemProps) {
   return (
     <li>
-      <MainLink href={href} activeClass={styles.menuitem_active} exact={exact}>
-        <a className={styles.menuitem}>
-          <Text size="h06" as="strong">
-            {text}
-          </Text>
-        </a>
+      <MainLink
+        href={href}
+        className={styles.menuitem}
+        activeClass={styles.menuitem_active}
+        exact={exact}
+      >
+        <Text size="h06" as="strong">
+          {text}
+        </Text>
       </MainLink>
     </li>
   );

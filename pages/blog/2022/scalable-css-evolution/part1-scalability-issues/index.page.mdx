@@ -13,7 +13,7 @@ import img_dark from './scalability-issues-dark.gif';
 
 import { meta } from "./meta";
 export { meta } from "./meta";
-const CURRENT_PART = 1;
+export const CURRENT_PART = 1;
 
 export default ({ children }) => <BlogPost meta={meta}>{children}</BlogPost>;
 
@@ -56,7 +56,7 @@ Our journey to explore the origins of CSS scalability issues takes us way back t
 
 _"Why not before?"_, you might ask. Well, before 2003, CSS wasn't heavily used in web development. Structure and style were not separate concerns. The HTML code we wrote also included most of the styling, which is often referred to as [tag soup](https://en.wikipedia.org/wiki/Tag_soup).
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 ```html
 <table>
   <tr>
@@ -69,7 +69,7 @@ _"Why not before?"_, you might ask. Well, before 2003, CSS wasn't heavily used i
   </tr>
 </table>
 ```
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 All the styling for the above code is implemented purely in HTML:
 
@@ -130,19 +130,19 @@ So, we can safely conclude that CSS has an inherent predisposition to problems. 
 
 Therefore, let's explore the most concerning issues we usually face.
 
-<!--
+{/*
 <Note>
   It's essential to remember that none of these concerns is vital when working
   alone on a small project. However, they will become real problems when working
   on larger projects, together with other developers.
 </Note>
- -->
+ */}
 
 ## Selector duplication
 
 One of the first CSS quirks we'll encounter when using plain CSS is code duplication. Whenever we define **pseudo-classes**, **pseudo-elements**, or **media queries**, we have to duplicate the CSS selector:
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 ```css
 /* class definition */
 .product_title { }
@@ -157,7 +157,7 @@ One of the first CSS quirks we'll encounter when using plain CSS is code duplica
   .product_title::after { }
 }
 ```
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 Duplicating selectors during development is not a real scalability problem, more of an annoying issue. However, dealing with numerous duplicated classes could become tricky during refactorings such as renaming, moving, or deleting.
 
@@ -169,7 +169,7 @@ We'll face an even bigger problem when dealing with responsive web pages and med
 
 <br />
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 
 <SideBySide left={{lang: "CSS", file: "Group by media query"}}  right={{lang: "CSS", file: "Group by CSS selector"}}>
 
@@ -219,7 +219,7 @@ We'll face an even bigger problem when dealing with responsive web pages and med
 
 </SideBySide>
 
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 <br />
 
@@ -359,7 +359,7 @@ To illustrate, let's consider the following trivial example:
 
 Looking at the `.html` file, we might think that the text will have the `blue` class applied, because it should override the previously applied `red` class. But it's not the order of CSS classes that we apply to the HTML element that matters. Instead, it's the order of the styles defined in the CSS stylesheets.
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 
 <Side header={{ file: "styles.css", lang: "CSS" }}>
 
@@ -371,7 +371,7 @@ Looking at the `.html` file, we might think that the text will have the `blue` c
 
 </Side>
 
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 When looking at the `.css` file, we see that `.red` is defined later, which means that its styles win the [CSS Cascade priority](https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Cascade_and_inheritance#understanding_the_cascade) because both selectors have the same specificity. Keep in mind that the `.red` class could be defined in a separate stylesheet included later in the document.
 
@@ -397,7 +397,7 @@ Various approaches tried to solve the source order problem:
 
 CSS stylesheets work by default as **explicit dependencies** for HTML because we have to explicitly reference them in the `<head>` part of the document.
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 
 <Side header={{ file: "page.html", lang: "HTML" }}>
 
@@ -412,13 +412,13 @@ CSS stylesheets work by default as **explicit dependencies** for HTML because we
 
 </Side>
 
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 <br />
 
 On the other hand, CSS rules and selectors work as **implicit dependencies** for HTML code, because we don't explicitly import them. Instead, we just assume they exist.
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 
 <Side header={{ file: "component.js", lang: "JS" }}>
 
@@ -431,7 +431,7 @@ document.appendChild(`
 
 </Side>
 
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 <br />
 
@@ -541,7 +541,7 @@ As you probably saw in the examples or conclude from your personal experience, n
 - Even though there is a single source of truth, we still have to **maintain two sets of definitions**: in (S)CSS and JS. Changing any variable name or value in one language requires a manual update of the other as well.
 - **Automatic refactorings are not available** for CSS values, so they require manual effort, which, as we know, is never fun to perform. As a consequence, their initial name will likely never change. On the long run, we could end up with definitions like `$dark_red: orange;`.
 - **Code editors cannot display suggestions** for defined (S)CSS variables, making them difficult to discover, especially to developers unfamiliar with the code. Some plugins attempt to support this limitation, but only to some extent.
-<!-- - Explicit and manual conversions require a lot of **boilerplate**. Automatic conversions create **implicit dependencies**, which have their own drawbacks, as we saw earlier. -->
+{/* - Explicit and manual conversions require a lot of **boilerplate**. Automatic conversions create **implicit dependencies**, which have their own drawbacks, as we saw earlier. */}
 
 <Subheading>
   <Status type="ok" />

@@ -14,15 +14,15 @@ import img_dark from "./type-safe-css-dark.gif";
 
 import { meta } from "./meta";
 export { meta } from "./meta";
-const CURRENT_PART = 8;
+export const CURRENT_PART = 8;
 
 export default ({ children }) => <BlogPost meta={meta}>{children}</BlogPost>;
 
 <TOC current={CURRENT_PART} />
 
-<!-- Before using TypeScript a few years ago, I never really thought about the limitations of plain CSS. In particular, the **lack of type checking** didn't bother me before. When using regular CSS code, CSS Modules or any CSS processors, no tools will tell us if we have any errors in the code we wrote without executing it.
+{/* Before using TypeScript a few years ago, I never really thought about the limitations of plain CSS. In particular, the **lack of type checking** didn't bother me before. When using regular CSS code, CSS Modules or any CSS processors, no tools will tell us if we have any errors in the code we wrote without executing it.
 
-To be honest, if I haven't started using TypeScript, I would probably still think that _CSS Modules paired with SCSS is all we need, because we can't do any better_. But I couldn't have been more wrong. -->
+To be honest, if I haven't started using TypeScript, I would probably still think that _CSS Modules paired with SCSS is all we need, because we can't do any better_. But I couldn't have been more wrong. */}
 
 In the previous article of this series, <LinkTo part={CURRENT_PART - 1} />, we've covered a third paradigm, besides Semantic CSS and Atomic styles definition. Depending on the specific CSS-in-JS library, we could output styles dynamically or statically, either as atomic or semantic encapsulated classes.
 
@@ -206,7 +206,7 @@ We can further improve our UI components' interfaces with statically defined the
 
 <Side header={{ file: "theme.ts", lang: "TS" }}>
 
-```ts{3}
+```ts {3}
 export const theme = {
   /*...*/
 } as const;
@@ -214,7 +214,7 @@ export const theme = {
 
 </Side>
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 
 Now, we can hint to our consumers about what colors are available for the component:
 
@@ -227,7 +227,7 @@ interface NotificationProps {
 }
 ```
 
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 - **Consumers** will get [IntelliSense](https://code.visualstudio.com/docs/editor/intellisense) with all the available color options, so they don't have to remember or type them manually.
 - The **authors** don't have to implement any additional checks, as the type system would throw compile-time errors when passing invalid input.
@@ -237,7 +237,7 @@ interface NotificationProps {
 
 We can even go one step further, by allowing only a subset of colors, for specific use cases:
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 
 ```tsx
 import { theme } from "./theme";
@@ -248,7 +248,7 @@ interface NotificationProps {
 }
 ```
 
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 And the best part is that everything is interconnected. Whenever we change the `theme.colors` object and rename or remove one of the colors, all component interfaces and consumers that use those components will throw compile errors, highlighting all the problems we need to fix.
 

@@ -1,17 +1,20 @@
-import withPlugins from "next-compose-plugins";
-
 import nextMDX from "@next/mdx";
-import html from "remark-html";
-import prism from "remark-prism";
+import gfm from "remark-gfm";
+import prism from "rehype-prism-plus";
 import slug from "rehype-slug";
 import headings from "rehype-autolink-headings";
 import externalLinks from "rehype-external-links";
 
+import remarkHighlight from "./lib/rehype-remark-highlight.js";
+import mdx1JsxText from "./lib/remark-mdx1-jsx-text.js";
+
 const withMDX = nextMDX({
   extension: /\.mdx?$/,
   options: {
-    remarkPlugins: [[prism, { showSpotlight: true }], html],
+    remarkPlugins: [gfm, mdx1JsxText],
     rehypePlugins: [
+      [prism, { ignoreMissing: true }],
+      remarkHighlight,
       slug,
       [
         headings,
@@ -30,11 +33,16 @@ const withMDX = nextMDX({
 });
 
 const nextConfig = {
+  // https://nextjs.org/docs/api-reference/next.config.js/custom-page-extensions
+  pageExtensions: ["page.ts", "page.tsx", "page.mdx"],
   trailingSlash: false,
   images: {
     deviceSizes: [320, 768, 1024, 1200, 1900],
   },
-  swcMinify: true,
+  sassOptions: {
+    // TODO: migrate `@import` to `@use`, before Dart Sass 3.0 removes it
+    silenceDeprecations: ["import"],
+  },
 
   async redirects() {
     return [
@@ -51,12 +59,7 @@ const nextConfig = {
   },
 };
 
-export default withPlugins([
-  // https://nextjs.org/docs/api-reference/next.config.js/custom-page-extensions
-  [withMDX, { pageExtensions: ["page.ts", "page.tsx", "page.mdx"] }],
-
-  nextConfig,
-]);
+export default withMDX(nextConfig);
 
 const moved_posts = {
   2020: [

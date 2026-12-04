@@ -13,7 +13,7 @@ import img_dark from './css-processors-dark.gif';
 
 import { meta } from "./meta";
 export { meta } from "./meta";
-const CURRENT_PART = 3;
+export const CURRENT_PART = 3;
 
 export default ({ children }) => <BlogPost meta={meta}>{children}</BlogPost>;
 
@@ -82,7 +82,7 @@ However, there are two particular features that we're interested in, which compl
 
 Combining these two features, we can easily avoid the <LinkTo part={1} hash="selector-duplication">selector duplication</LinkTo> issue that we've previously covered:
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 
 <SideBySide left={{lang: "CSS", file: "styles.css"}} right={{lang: "SCSS", file: "style.scss"}}>
 
@@ -105,7 +105,7 @@ Combining these two features, we can easily avoid the <LinkTo part={1} hash="sel
 
 </SideBySide>
 
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 Contextual styles provide obvious conveniences during development: we write less code when defining selectors, and we group related styles.
 
@@ -119,7 +119,7 @@ Nevertheless, other obscure benefits also surface during long-term maintenance:
 
 Another major benefit of contextual styles is that media queries could also be nested inside their respective selector:
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 
 <SideBySide left={{lang: "CSS", file: "styles.css"}} right={{lang: "SCSS", file: "style.scss"}}>
 
@@ -149,7 +149,7 @@ Another major benefit of contextual styles is that media queries could also be n
 
 </SideBySide>
 
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 With contextual styles, all definitions related to a particular selector are grouped within a single code block. Even though _UI components_ were not _a thing_ back then, CSS preprocessors introduced a syntax that enabled that mindset.
 
@@ -174,7 +174,7 @@ Any tool that transforms **valid CSS code**, either by **improving or optimizing
 [**PostCSS**](https://postcss.org/) was released in 2013. It's still maintained today and is by far the most popular tool for CSS postprocessing. **PostCSS** includes over 300 [plugins](https://www.postcss.parts/) that we can combine and automate. I'll mention only a couple of popular ones:
 
 - [Autoprefixer](https://github.com/postcss/autoprefixer) automates the process of adding vendor-specific prefixes to the required CSS rules, allowing us to author CSS using the standard syntax.
-<!-- - [combine-media-query](https://github.com/SassNinja/postcss-combine-media-query) which removes duplication of media queries, considerably reducing the `.css` file size. -->
+  {/* - [combine-media-query](https://github.com/SassNinja/postcss-combine-media-query) which removes duplication of media queries, considerably reducing the `.css` file size. */}
 - [Stylelint](https://stylelint.io/) is a modern linter that highlights CSS errors and enforces conventions in our styles, including [specificity limiters](https://stylelint.io/user-guide/rules/list/selector-max-specificity).
 
 <Subheading>Paving the way for CSS Modules</Subheading>

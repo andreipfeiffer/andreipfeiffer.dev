@@ -10,7 +10,7 @@ import s from "./sidebyside.module.scss";
 type Header = { lang?: string; file?: string };
 
 type SideBySideProps = {
-  children: JSX.Element[];
+  children: React.JSX.Element[];
   left?: Header;
   right?: Header;
   /**
@@ -59,7 +59,7 @@ export function SideBySide({
 }
 
 type SideProps = {
-  children: JSX.Element;
+  children: React.JSX.Element;
   header?: Header;
   fullwidth?: boolean;
 };

@@ -44,7 +44,7 @@ A few years ago, I saw a tweet with a picture similar to the one below, showing 
 <Figure caption="The area that could power the entire planet if covered with solar panels">
   <Image
     src={img_africa}
-    width="2120 "
+    width="2120"
     height="1188"
     alt="Map of Northern Africa with the Sahara Desert, depincting a small square that covers 10000 square kilometers, that could generate 60 Terawatts each day."
   />
@@ -207,7 +207,7 @@ Larger cities usually have multiple hospitals. For instance, Timisoara has more 
 
 As a natural and organic evolution, we would also break large single files into multiple specialised files. This approach enables us to identify much quicker the code we're looking for, based on its **domain**.
 
-```md{4}
+```md {4}
 ├ App.ts
 │
 └ /src
@@ -277,7 +277,7 @@ It's more beneficial for the citizens when the cities have their own hospitals. 
 
 Going back to the file structure, the **domains** are the actual cities from real life. They are meant to serve the local citizens primarily. Therefore, at large-scale software, grouping files by their domain makes more sense and is more efficient.
 
-```md{4,12,15}
+```md {4,12,15}
 ├ App.ts
 │
 └ /src
@@ -315,9 +315,9 @@ While the theory is solid, the practice of grouping files by domain proves to be
 - Where shall we place **code shared by very few domains**, that doesn't make sense to stay in its own domain? We could place it in a separate `Shared` domain, but that might end up bloated, containing an awkward mix of unrelated code.
 - What about **domain-agnostic code**? Should we create a separate folder for it? Or should we mix domain-specific and domain-agnostic code?
 
-<!--
+{/*
 - Organising UI components based on domains in SPAs is more complicated than organising server side RESTful APIs code, at least from my personal experience.
--->
+*/}
 
 <br />
 
@@ -351,7 +351,7 @@ The first level of folders are **groupped by layer**, resembling the [Onion Arch
 
 Going deeper into the layers, the `/modules` folder follows a **grouping by domain** structure, because here is where we encapsulate the core of our domain code. Each subfolder will contain the logic of each domain entity:
 
-```md{5}
+```md {5}
 ├ App.ts
 │
 ├ /pages
@@ -368,7 +368,7 @@ Going deeper into the layers, the `/modules` folder follows a **grouping by doma
 
 However, each folder containing domain entities follows a **grouping by type** approach.
 
-```md{6,18,21}
+```md {6,18,21}
 ├ App.ts
 │
 ├ /pages
@@ -404,7 +404,7 @@ Notice that not all domain folders must have the same set of files.
 
 Since the `/shared` folder doesn't contain domain code, we must also follow a **grouping by type** approach, colocating in separate folders files of the same type:
 
-```md{6}
+```md {6}
 ├ App.ts
 │
 ├ /pages

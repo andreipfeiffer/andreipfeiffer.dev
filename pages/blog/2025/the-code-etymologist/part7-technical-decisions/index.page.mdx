@@ -11,7 +11,7 @@ import deprecation from "./deprecation.png";
 import { meta } from "./meta";
 
 export { meta } from "./meta";
-const CURRENT_PART = 7;
+export const CURRENT_PART = 7;
 
 export default ({ children }) => <BlogPost meta={meta}>{children}</BlogPost>;
 
@@ -87,7 +87,7 @@ But how do we communicate to all developers and consumers of the code which fiel
 
 Fortunately, TypeScript provides a simple way to mark code as [deprecated](https://www.typescriptlang.org/docs/handbook/jsdoc-supported-types.html#deprecated) using JSDoc syntax:
 
-```ts{5}
+```ts {5}
 type UserSettings = {
   theme: "light" | "dark" | "system";
 
@@ -99,7 +99,7 @@ type UserSettings = {
 This is a standard way to signal that a certain code should not be used anymore. Additionally, we can also provide guidance to alternative solutions. We're not only documenting that this field **should not be used**, we're also telling others **what to do instead**.
 
 <Figure background={"#fff"}>
-  <Image src={deprecation} width="2388 " height="774" />
+  <Image src={deprecation} width="2388" height="774" />
 </Figure>
 
 Furthermore, we can experience the effects of this approach on the consumer side as well. When accessing a deprecated property, the code editor will:

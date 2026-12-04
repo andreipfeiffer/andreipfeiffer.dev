@@ -134,7 +134,7 @@ export function LinkTo({
 
   return (
     <Link href={path} scroll={scrollToTop}>
-      <a>{text}</a>
+      {text}
     </Link>
   );
 }

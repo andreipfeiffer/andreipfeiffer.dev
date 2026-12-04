@@ -13,7 +13,7 @@ import img_dark from './methodologies-semantics-dark.gif';
 
 import { meta } from "./meta";
 export { meta } from "./meta";
-const CURRENT_PART = 4;
+export const CURRENT_PART = 4;
 
 export default ({ children }) => <BlogPost meta={meta}>{children}</BlogPost>;
 
@@ -107,7 +107,7 @@ As far as we know, BEM is the first approach that proposed using **a single, uni
 
 We don't need descendant combinators if we use **unique CSS class names**. Following this simple rule results in **low specificity** for the majority of our code.
 
-<!-- prettier-ignore-start -->
+{/* prettier-ignore-start */}
 ```css
 /* ❌ descendants increase specificity (0.2.0) */
 .main-menu .link {}
@@ -115,7 +115,7 @@ We don't need descendant combinators if we use **unique CSS class names**. Follo
 /* ✅ unique classes don't require descendants (0.1.0) */
 .main-menu__link {}
 ```
-<!-- prettier-ignore-end -->
+{/* prettier-ignore-end */}
 
 <Subheading>Avoid compound selectors</Subheading>
 
@@ -222,12 +222,12 @@ Everything that we've talked about so far can be included in the **semantic appr
 
 The vast majority of CSS frameworks that we know today were built on top of many of the principles described above, embracing the semantic CSS approach. Some popular semantic CSS frameworks include _Foundation_, _Bootstrap_, _Semantic UI_, _UIKit_, _Bulma_, and many more.
 
-<!-- - [Foundation](https://get.foundation/) released in 2011;
+{/* - [Foundation](https://get.foundation/) released in 2011;
 - Twitter's widely adopted [Bootstrap](https://getbootstrap.com/) also released in 2011;
 - The semantical [Semantic UI](https://semantic-ui.com/) in 2013;
 - The lightweight [PureCSS](https://purecss.io/) also relesed in 2013;
 - The minimalistic [UIKit](https://getuikit.com/) released in 2015;
-- The CSS-only & no-JS [Bulma](https://bulma.io/) released in 2016, and many many more. -->
+- The CSS-only & no-JS [Bulma](https://bulma.io/) released in 2016, and many many more. */}
 
 <Subheading>
   <Status type="unsure" />

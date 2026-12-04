@@ -35,11 +35,7 @@ export default function Workshops() {
         <Text as="p" display="block">
           Currently, I am not focusing on workshops content. <br /> However, if
           you need a technical training, {"let's"}{" "}
-          <Link href="/contact">
-            <a>
-              <strong>get in touch</strong>
-            </a>
-          </Link>
+          <Link href="/contact"><strong>get in touch</strong></Link>
           .
         </Text>
       </Grid.Full>

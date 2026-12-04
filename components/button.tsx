@@ -1,4 +1,5 @@
 import classNames from "classnames";
+import NextLink from "next/link";
 import React from "react";
 
 import { Text } from "../components/text";
@@ -9,7 +10,10 @@ type Props = {
   children: React.ReactNode;
   href?: string;
   onClick?(): void;
-  as?: "button" | "a";
+  /**
+   * - "link" renders a Next.js client-side navigation link
+   */
+  as?: "button" | "a" | "link";
   size?: "regular" | "large";
   title?: string;
   bg?: "primary" | "muted";
@@ -28,9 +32,9 @@ export const Button = React.forwardRef(
       bg = "primary",
       direction = "right",
     }: Props,
-    ref
+    ref: React.ForwardedRef<HTMLElement>
   ) => {
-    if (as === "a" && !href) {
+    if ((as === "a" || as === "link") && !href) {
       throw Error("`href` prop needs to be provided for `a` elements");
     }
 
@@ -42,7 +46,7 @@ export const Button = React.forwardRef(
     const _default_size = size === "large" ? "m01" : "m02";
 
     return React.createElement(
-      as,
+      (as === "link" ? NextLink : as) as React.ElementType,
       {
         className: styles.button,
         href,

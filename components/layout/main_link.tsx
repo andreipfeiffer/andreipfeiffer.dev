@@ -4,7 +4,8 @@ import React from "react";
 
 type Props = {
   href: string;
-  children: React.ReactElement;
+  children: React.ReactNode;
+  className?: string;
   activeClass?: string;
   exact?: boolean;
 };
@@ -12,20 +13,19 @@ type Props = {
 export const MainLink = ({
   children,
   href,
+  className = "",
   activeClass,
   exact = false,
 }: Props) => {
   const router = useRouter();
-  let className = children.props.className || "";
-
   // we check only the first segment to match
   if (activeClass && isActivePath(href, exact)) {
     className = `${className} ${activeClass}`;
   }
 
   return (
-    <NextLink href={href}>
-      {React.cloneElement(children, { className })}
+    <NextLink href={href} className={className}>
+      {children}
     </NextLink>
   );
 
