@@ -8,7 +8,7 @@
     "start": "next start -p 8002"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=26"
   },
   "dependencies": {
     "@mdx-js/loader": "1.6.19",
