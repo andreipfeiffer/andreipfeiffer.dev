@@ -30,7 +30,7 @@ export const meta: Metadata = {
   ],
   intro:
     "This is my personal view through the crystal ball on the possible futures of professional software development, by drawing parallels with the evolutionary phases of photography. This analysis examines how technical and engineering skills fit into the craft of building software in the era of agentic AI coding.",
-  visibility: "unlisted",
+  visibility: "public",
   cover: cover.src,
 };
 
